@@ -1,0 +1,40 @@
+name: apixos-win
+
+# Apixos Remote Desktop: patentli codec'ler (H.264/H.265) olmadan libwebrtc_win_x64.
+# Sürüm flutter_webrtc 1.7.0'ın kullandığı m150.7871.09 ile aynı (webrtc ve libwebrtc sarmalayıcısı sabit).
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  WEBRTC_REPO_URL: https://github.com/webrtc-sdk/webrtc.git
+
+jobs:
+  build:
+    runs-on: windows-2022
+    timeout-minutes: 360
+    steps:
+    - uses: actions/checkout@v5
+    - uses: actions/checkout@v5
+      with:
+        repository: webrtc-sdk/libwebrtc
+        ref: 030d6cb35cd9a90ed4309cd5da339922adcb6c4c
+        path: libwebrtc
+    - name: Build
+      # D:\ is too small for a webrtc checkout; use C:\.
+      shell: pwsh
+      run: |
+        python3 scripts/build.py build libwebrtc_win_x64 `
+          --libwebrtc-dir libwebrtc --work-dir 'C:\wb' --sync-for libwebrtc_win_x64 `
+          --commit bcc1cac333ec91dde4fbc7ae5bc92008ed76c85e --no-history
+    - name: List package
+      shell: pwsh
+      run: Get-ChildItem C:\wb\_package
+    - uses: actions/upload-artifact@v4
+      with:
+        name: libwebrtc-win-x64-no-h264
+        path: C:\wb\_package\*
+        compression-level: 0
