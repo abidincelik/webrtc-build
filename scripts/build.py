@@ -949,9 +949,11 @@ def build_libwebrtc(ctx: Context, name: str, t: Target):
         'rtc_libvpx_build_vp9=true',
         'enable_libaom=true',
         'is_component_build=false',
-        'ffmpeg_branding="Chrome"',
-        'rtc_use_h264=true',
-        'rtc_use_h265=true',
+        # Apixos: patentli codec'ler yok (H.264/H.265 çözücü ve kodlayıcı derlenmez, FFmpeg yalnızca telifsiz codec'lerle).
+        'ffmpeg_branding="Chromium"',
+        'proprietary_codecs=false',
+        'rtc_use_h264=false',
+        'rtc_use_h265=false',
         'symbol_level=0',
         'enable_iterator_debugging=false',
     ]
