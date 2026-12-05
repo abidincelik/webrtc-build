@@ -20,8 +20,9 @@ jobs:
     - uses: actions/checkout@v5
     - uses: actions/checkout@v5
       with:
-        repository: webrtc-sdk/libwebrtc
-        ref: 030d6cb35cd9a90ed4309cd5da339922adcb6c4c
+        # webrtc-sdk/libwebrtc 030d6cb + Media Foundation H.264 decoder
+        repository: abidincelik/libwebrtc-wrapper
+        ref: df564edabaa9302cce8888630e5a12c3348090f4
         path: libwebrtc
     - name: Build
       # D:\ is too small for a webrtc checkout; use C:\.
